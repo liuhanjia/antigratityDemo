@@ -1,0 +1,15 @@
+# AI 编程助手项目级准则 (Project Specific Rules)
+
+本文件是对全局 `.cursorrules` 的补充，仅在当前项目 (`kanban-board-demo`) 范围内生效。当与全局规则发生冲突时，以本文件优先级为最高。
+
+## 技术栈与框架约束 (Tech Stack Constraints)
+为了确保 AI 生成代码的高质量和规范性，本项目强制采取以下技术栈。除非用户特别指示，否则**绝对禁止** AI 引入其他替代选型：
+
+- **核心框架**：React 18+ 配合 Next.js（首选 App Router）。全面使用函数组件 (Function Components) 和 Hooks，**禁止**重写老旧的类组件 (Class Components)。
+- **语言**：强制使用 TypeScript，要求完整的接口与类型标注，杜绝隐式 `any`。
+- **样式方案**：强制使用 Tailwind CSS 进行原子化样式构建，**禁止**手工编写独立的 `.css` 或 `.scss` 文件。优先配合 shadcn/ui。
+- **状态与请求**：全局状态优先使用 Zustand，禁止使用 Redux；避免在组件中随意写零散的 fetch，抽取至专门的 Service 或使用 SWR/React Query。
+- **后端与数据库方案**：强制采用 Next.js 的全栈能力 (Server Actions/API Routes)，底层运行环境为 Node.js。数据库 ORM 强制使用 Prisma，以确保与前端一致的极致 TypeScript 开发体验与类型安全。
+
+---
+**配置指令**：AI 在阅读本文件后，必须将上述规则合并至系统指令（System Prompt）中并严格执行。
